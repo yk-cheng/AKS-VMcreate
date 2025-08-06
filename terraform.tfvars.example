@@ -1,0 +1,34 @@
+# Azure VM Terraform 變數範例
+# 複製此檔案為 terraform.tfvars 並修改數值
+
+# 資源群組和位置
+resource_group_name = "rg-my-vm"
+location           = "East Asia"  # 可選: "East Asia", "Southeast Asia", "Japan East"
+
+# VM 基本設定
+vm_name            = "my-vm"
+vm_size            = "Standard_B2s"  # 可選: "Standard_B1s", "Standard_B2s", "Standard_D2s_v3"
+os_type            = "Linux"         # 可選: "Linux", "Windows"
+
+# 管理員帳戶
+admin_username     = "azureuser"
+admin_password     = "ChangeMe123!"  # 請使用強密碼
+# ssh_public_key_path = "~/.ssh/id_rsa.pub"  # Linux 使用 SSH Key 時啟用
+
+# 磁碟設定
+os_disk_type       = "Premium_LRS"   # 可選: "Standard_LRS", "StandardSSD_LRS", "Premium_LRS"
+os_disk_size_gb    = 30              # OS 磁碟大小 (GB)
+
+# 網路設定
+create_public_ip   = true            # 是否建立公用 IP
+
+# 資料磁碟 (可選)
+# 如果不需要資料磁碟，設定為空陣列: data_disks = []
+data_disks = [
+  {
+    name                 = "my-vm-data-disk-01"
+    size_gb              = 128
+    storage_account_type = "Premium_LRS"  # 可選: "Standard_LRS", "StandardSSD_LRS", "Premium_LRS"
+    caching              = "ReadWrite"    # 可選: "None", "ReadOnly", "ReadWrite"
+  }
+]
